@@ -1,0 +1,46 @@
+ALGORITHM SommeDistincts
+VAR
+    T1, T2 : tableaux d'entiers
+    n1, n2 : entiers
+    i, j : entiers
+    trouve : booléen
+    somme : entier ← 0
+BEGIN
+    // Exemple de tableaux
+    T1 ← [3, 1, 7, 9]
+    T2 ← [2, 4, 1, 9, 3]
+    n1 ← 4
+    n2 ← 5
+
+    // Parcourir T1
+    Pour i de 0 à n1-1 faire
+        trouve ← faux
+
+        Pour j de 0 à n2-1 faire
+            Si T1[i] = T2[j] alors
+                trouve ← vrai
+            FinSi
+        FinPour
+
+        Si trouve = faux alors
+            somme ← somme + T1[i]
+        FinSi
+    FinPour
+
+    // Parcourir T2
+    Pour i de 0 à n2-1 faire
+        trouve ← faux
+
+        Pour j de 0 à n1-1 faire
+            Si T2[i] = T1[j] alors
+                trouve ← vrai
+            FinSi
+        FinPour
+
+        Si trouve = faux alors
+            somme ← somme + T2[i]
+        FinSi
+    FinPour
+
+    Afficher "Somme :", somme
+END
